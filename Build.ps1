@@ -2,7 +2,7 @@ param([string]$OutputName = 'PDFToolbox.exe')
 
 $ErrorActionPreference = 'Stop'
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-$project = Split-Path -Parent $PSScriptRoot
+$project = $PSScriptRoot
 $output = Join-Path $project $OutputName
 $libraryDir = Join-Path $PSScriptRoot 'lib'
 $pdfLibrary = Join-Path $libraryDir 'PdfSharp-gdi.dll'

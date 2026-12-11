@@ -18,14 +18,15 @@ Windows 桌面 PDF 工具箱：文件转 PDF、PDF 拆分、PDF 合并、PDF 转
 ## 运行环境
 
 - Windows 10 / 11（64 位）
-- .NET Framework 4.0 或更高版本（系统自带 csc.exe 编译器）
+- .NET Framework 4.5 或更高版本（建议 4.8；系统自带 csc.exe 编译器）
+- Microsoft Excel / Word 或 WPS（文件转 PDF 与原格式盖章需要本机安装）
 
 ## 编译
 
 在项目根目录用 PowerShell 运行：
 
 ```powershell
-.\src\Build.ps1
+.\Build.ps1
 ```
 
 编译完成后在项目根目录生成 `PDFToolbox.exe`，双击即可使用，无需安装。
@@ -34,16 +35,16 @@ Windows 桌面 PDF 工具箱：文件转 PDF、PDF 拆分、PDF 合并、PDF 转
 
 ```
 PDFToolbox/
-├─ src/                 # 全部源代码（C# WinForms）
-│  ├─ MainForm.cs       # 主界面与六大功能入口
-│  ├─ Toolbox.cs        # 转换任务引擎
-│  ├─ ExcelPdf.cs       # Excel 转 PDF
-│  ├─ WordPdf.cs        # Word 转 PDF / PDF 转 Word
-│  ├─ Pdfium.cs         # PDFium 渲染封装
-│  ├─ PdfSeal.cs        # 公章、骑缝章
-│  ├─ Build.ps1         # 一键编译脚本
-│  ├─ lib/              # PdfSharp 及依赖库
-│  └─ native/           # PDFium 本地库
+├─ MainForm.cs          # 主界面与六大功能入口
+├─ Toolbox.cs           # 转换任务引擎
+├─ ExcelPdf.cs          # Excel 转 PDF
+├─ WordPdf.cs           # Word 转 PDF / PDF 转 Word
+├─ Pdfium.cs            # PDFium 渲染封装
+├─ PdfSeal.cs           # 公章、骑缝章
+├─ ...                  # 其余 11 个 .cs 源文件
+├─ Build.ps1            # 一键编译脚本
+├─ lib/                 # PdfSharp 及依赖库
+├─ native/              # PDFium 本地库
 ├─ README.md
 └─ LICENSE
 ```
@@ -52,7 +53,7 @@ PDFToolbox/
 
 - [PdfSharp](https://docs.pdfsharp.net/)（MIT）：PDF 创建与处理
 - [PDFium](https://pdfium.googlesource.com/pdfium/)（BSD）：PDF 渲染
-- 完整声明见 `src/lib/ThirdPartyNotices.txt` 与 `src/native/Notices.txt`
+- 完整声明见 `lib/ThirdPartyNotices.txt` 与 `native/Notices.txt`
 
 ## 许可证
 
